@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تسيير المطعم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f3ef;--card:#fff;--ink:#16171a;--mut:#767a82;--acc:#ff4d2e;--acc2:#ffc83d;--ok:#1f9d74;--line:#e4e6e0;--tint:#fff1ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101113;--card:#1a1c20;--ink:#f3f3f1;--mut:#8f949c;--line:#2a2d33;--tint:#2b1f1c}}
+:root[data-theme="dark"]{--bg:#101113;--card:#1a1c20;--ink:#f3f3f1;--mut:#8f949c;--line:#2a2d33;--tint:#2b1f1c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;max-width:640px;margin-inline:auto;padding:0 16px 150px}
+button,input,select{font-family:inherit}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0 12px}
+h1{margin:0;font-size:30px;font-weight:900;letter-spacing:-.5px}
+#ctl{border:0;border-radius:99px;padding:9px 16px;background:var(--card);color:var(--ink);font-weight:700;font-size:14px;border:1px solid var(--line)}
+#ctl.on{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;font-weight:600;font-size:15px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.panel{display:flex;gap:8px;margin-bottom:14px}
+.panel button{flex:1;border:1.5px dashed var(--acc);background:var(--tint);color:var(--acc);border-radius:14px;padding:11px 4px;font-weight:700;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dish{background:var(--card);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);min-height:190px}
+.dish:active{transform:scale(.98)}
+.em{width:62px;height:62px;border-radius:20px;background:var(--tint);display:grid;place-items:center;font-size:34px;margin-bottom:6px}
+.dish b{font-size:17px;line-height:1.3}.dish small{color:var(--mut);font-size:12.5px;line-height:1.4;min-height:18px}
+.pr{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:8px}
+.pr span{font-weight:800;font-size:16px}
+.pr i{font-style:normal;width:34px;height:34px;border-radius:12px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700}
+.x{border:0;background:var(--tint);color:var(--acc);border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px}
+#bar{position:fixed;inset-inline:0;bottom:calc(74px + env(safe-area-inset-bottom,0px));max-width:640px;margin-inline:auto;padding:0 16px;z-index:3}
+#bar button{width:100%;display:flex;justify-content:space-between;border:0;border-radius:18px;padding:16px 20px;background:var(--ink);color:var(--bg);font-size:17px;font-weight:700}
+#bar b{color:var(--acc2)}
+nav{position:fixed;bottom:0;inset-inline:0;max-width:640px;margin-inline:auto;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px));z-index:3}
+nav button{flex:1;border:0;background:none;color:var(--mut);font-weight:700;font-size:13px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav span{font-size:22px}nav .on{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.line small,.box small{color:var(--mut);display:block}
+.price{font-weight:800;color:var(--acc)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;background:var(--acc);color:#fff;font-size:17px;font-weight:800}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet>div{background:var(--bg);width:100%;max-width:640px;max-height:90%;overflow:auto;border-radius:26px 26px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.ttl{font-size:21px;font-weight:900;display:block;margin-bottom:8px}
+h3{margin:14px 0 6px;font-size:14px;color:var(--mut)}
+.chk{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.chk input{width:24px;height:24px;accent-color:var(--acc)}
+.qty{display:flex;align-items:center;gap:18px;justify-content:center;margin:14px 0}
+.qty button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px}
+input[type=text],input[type=number],input[type=password],select{width:100%;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:16px;margin-bottom:8px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.emj{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}.emj button{border:1px solid var(--line);background:var(--card);border-radius:12px;font-size:24px;padding:4px 8px}
+.tag{padding:3px 12px;border-radius:99px;font-size:13px;font-weight:700;color:#fff}
+.s0{background:var(--acc)}.s1{background:#e09a00}.s2{background:var(--ok)}.s3{background:var(--mut)}
+.stat{display:flex;gap:10px;margin-bottom:12px}.stat div{flex:1;background:var(--ink);color:var(--bg);border-radius:18px;padding:14px}.stat small{opacity:.7}.stat b{font-size:24px;display:block;color:var(--acc2)}
+.empty{color:var(--mut);text-align:center;padding:36px 0}
+.err{color:var(--acc);font-size:14px;min-height:20px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}.brand::after{content:'✏️';font-size:13px;opacity:.5}#logo{width:44px;height:44px;border-radius:14px;background:var(--tint);display:grid;place-items:center;font-size:26px;overflow:hidden}#logo img{width:100%;height:100%;object-fit:cover}
+.warn{display:block;width:100%;text-align:start;border:0;background:var(--acc2);color:#16171a;border-radius:16px;padding:12px 14px;margin-bottom:12px;font-weight:700;font-size:14px}
+.low{color:var(--acc)}.rec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.rec input{max-width:100px;margin:0}
+.panel button{font-size:13px}textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card);color:var(--ink);direction:ltr;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="brand" onclick="brandTap()"><span id="logo"></span><h1 id="rn"></h1></div><button id="ctl" onclick="toggleCtl()"></button></header>
+<main id="app"></main>
+<div id="bar"></div>
+<nav id="nav"></nav>
+<div id="modal"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DEF=[
+ {id:1,name:'برغر',em:'🍔',cat:'برغر',price:450,remove:['سلطة','بصل','جبن','صلصة'],extras:[{n:'جبن إضافي',p:50},{n:'لحم مضاعف',p:150}]},
+ {id:2,name:'بيتزا',em:'🍕',cat:'بيتزا',price:600,remove:['زيتون','فطر','جبن'],extras:[{n:'جبن إضافي',p:80},{n:'ببروني',p:100}]},
+ {id:3,name:'ساندويتش دجاج',em:'🥪',cat:'ساندويتش',price:350,remove:['سلطة','مايونيز','بطاطا'],extras:[{n:'جبن',p:40}]},
+ {id:5,name:'براونيز',em:'🍫',cat:'حلويات',price:250,remove:['مكسرات'],extras:[{n:'آيس كريم',p:80},{n:'صلصة شوكولا',p:40}]},
+ {id:6,name:'بانكايك',em:'🥞',cat:'حلويات',price:300,remove:['شوكولا','عسل'],extras:[{n:'موز',p:50},{n:'فراولة',p:60},{n:'شوكولا إضافية',p:40}]},
+ {id:7,name:'كريب',em:'🌯',cat:'حلويات',price:280,remove:['شوكولا','سكر'],extras:[{n:'موز',p:50},{n:'فراولة',p:60},{n:'مكسرات',p:60}]},
+ {id:8,name:'عصير برتقال',em:'🍊',cat:'عصائر',price:200,remove:['سكر','ثلج'],extras:[]},
+ {id:9,name:'عصير ليمون',em:'🍋',cat:'عصائر',price:180,remove:['سكر','ثلج'],extras:[]},
+ {id:10,name:'عصير فراولة',em:'🍓',cat:'عصائر',price:250,remove:['سكر','ثلج'],extras:[]},
+ {id:11,name:'كوكتيل فواكه',em:'🥭',cat:'عصائر',price:300,remove:['سكر','ثلج'],extras:[]},
+ {id:12,name:'كوكاكولا',em:'🥤',cat:'مشروبات غازية',price:100,remove:['ثلج'],extras:[]},
+ {id:13,name:'حمود بوعلام',em:'🥤',cat:'مشروبات غازية',price:80,remove:['ثلج'],extras:[]},
+ {id:14,name:'فانتا',em:'🥤',cat:'مشروبات غازية',price:100,remove:['ثلج'],extras:[]},
+ {id:15,name:'سبرايت',em:'🥤',cat:'مشروبات غازية',price:100,remove:['ثلج'],extras:[]},
+ {id:16,name:'سلكتو',em:'🥤',cat:'مشروبات غازية',price:80,remove:['ثلج'],extras:[]}
+];
+let S={menu:DEF,cats:['برغر','بيتزا','ساندويتش','حلويات','عصائر','مشروبات غازية'],orders:[],seq:1,cart:[],pin:'',v:2,stock:[],log:[],exp:[],snaps:{},brand:{name:'مطعمي',logo:''}},tab='menu',ctl=false,fcat='',delId=0;
+try{const r=localStorage.getItem('resto');if(r){const d=JSON.parse(r);Object.assign(S,d);S.cart=[];if(!d.v){S.v=2;S.menu=S.menu.filter(m=>!(m.id===4&&m.name==='مشروب غازي'));DEF.filter(x=>x.id>=5).forEach(x=>{if(!S.menu.some(m=>m.id===x.id))S.menu.push(x)});S.cats=S.cats.filter(c=>c!=='مشروبات');['برغر','بيتزا','ساندويتش','حلويات','عصائر','مشروبات غازية'].forEach(c=>{if(!S.cats.includes(c))S.cats.push(c)});S.menu.forEach(m=>{if(m.cat==='مشروبات')m.cat='مشروبات غازية'})}}}catch(e){}
+const save=()=>{try{localStorage.setItem('resto',JSON.stringify({menu:S.menu,cats:S.cats,orders:S.orders,seq:S.seq,pin:S.pin,v:S.v,stock:S.stock,log:S.log,exp:S.exp,snaps:S.snaps,brand:S.brand}))}catch(e){}};
+const lineTotal=l=>(l.price+l.extras.reduce((a,e)=>a+e.p,0))*l.qty;
+const cartTotal=()=>S.cart.reduce((a,l)=>a+lineTotal(l),0);
+const detail=l=>[...l.without.map(w=>'بدون '+w),...l.extras.map(e=>'+ '+e.n),l.note].filter(Boolean).join('، ');
+const dz=n=>n.toLocaleString('ar-DZ')+' دج';
+const sheet=h=>$('#modal').innerHTML=`<div class="sheet" onclick="if(event.target===this)closeM()"><div>${h}</div></div>`;
+const closeM=()=>$('#modal').innerHTML='';
+const go=t=>{tab=t;delId=0;render();scrollTo(0,0)};
+
+function render(){
+ const b=S.brand;$('#rn').textContent=b.name;document.title=b.name;$('#logo').innerHTML=b.logo?`<img src="${b.logo}">`:(b.em||'🍽️');
+ $('#ctl').textContent=ctl?'✓ تم':'⚙️ تحكم';$('#ctl').className=ctl?'on':'';
+ $('#ctl').style.display=tab==='menu'?'':'none';
+ $('#app').innerHTML=lowBanner()+views[tab]();
+ $('#nav').innerHTML=[['menu','🍽️','القائمة'],['orders','🧾','الطلبات'],['stock','📦','المخزن'],['hist','📊','الحسابات']].map(([k,i,t])=>`<button class="${tab===k||(k==='menu'&&tab==='cart')?'on':''}" onclick="go('${k}')"><span>${i}</span>${t}</button>`).join('');
+ const n=S.cart.length;
+ $('#bar').innerHTML=n&&tab==='menu'&&!ctl?`<button onclick="go('cart')"><span>السلة · ${n}</span><b>${dz(cartTotal())}</b></button>`:'';
+}
+const views={
+ menu:()=>{
+  const list=S.menu.filter(m=>!fcat||m.cat===fcat);
+  const chips=['',...S.cats].map(c=>`<button class="chip ${c===fcat?'on':''}" onclick="fcat=${c?`S.cats[${S.cats.indexOf(c)}]`:"''"};render()">${c?esc(c):'الكل'}</button>`).join('');
+  const panel=ctl?`<div class="panel"><button onclick="editor()">＋ طبق جديد</button><button onclick="catsEd()">🏷️ الأنواع</button><button onclick="pinEd()">🔒 رمز</button><button onclick="brandEd()">🎨 الهوية</button></div>`:'';
+  const cards=list.map(m=>`<div class="dish" onclick="${ctl?`editor(${m.id})`:`openItem(${m.id})`}"><div class="em">${m.em||'🍽️'}</div><b>${esc(m.name)}</b>${out(m)?'<span class="low" style="font-size:12px;font-weight:700">نفد من المخزن</span>':''}<small>${esc(m.remove.join('، '))}</small><div class="pr"><span>${dz(m.price)}</span>${ctl?`<button class="x" onclick="event.stopPropagation();delDish(${m.id})">${delId===m.id?'تأكيد الحذف':'🗑'}</button>`:'<i>＋</i>'}</div></div>`).join('');
+  return `<div class="chips">${chips}</div>${panel}`+(list.length?`<div class="grid">${cards}</div>`:`<div class="empty">${ctl?'لا توجد أطباق هنا. اضغط «طبق جديد».':'لا توجد أطباق في هذا النوع'}</div>`);
+ },
+ cart:()=>{
+  if(!S.cart.length)return '<div class="empty">السلة فارغة</div>';
+  return `<button class="chip" onclick="go('menu')">→ رجوع للقائمة</button><div style="height:12px"></div>`+S.cart.map((l,i)=>`<div class="box line"><span><b>${l.qty}× ${esc(l.name)}</b><small>${esc(detail(l))||'بدون تعديل'}</small></span><span style="text-align:end"><span class="price">${dz(lineTotal(l))}</span><br><button class="x" onclick="S.cart.splice(${i},1);render()">حذف</button></span></div>`).join('')+
+  `<div class="row"><select id="kind"><option>على الطاولة</option><option>للأخذ</option><option>توصيل</option></select><input type="text" id="tbl" placeholder="طاولة / اسم"></div>
+   <div class="box line"><b>المجموع</b><span class="price" style="font-size:20px">${dz(cartTotal())}</span></div><button class="btn" onclick="send()">تأكيد الطلب</button>`;
+ },
+ orders:()=>{
+  const day=new Date().toDateString(),t=S.orders.filter(o=>new Date(o.t).toDateString()===day),sum=t.reduce((a,o)=>a+o.total,0);
+  const ST=['جديد','قيد التحضير','جاهز','تم التسليم'];
+  return `<div class="stat"><div><small>مبيعات اليوم</small><b>${dz(sum)}</b></div><div><small>عدد الطلبات</small><b>${t.length}</b></div></div>`+
+  (S.orders.length?[...S.orders].reverse().map(o=>`<div class="box"><div class="line"><b>#${o.id} · ${esc(o.kind)} ${esc(o.who)}</b><span class="tag s${o.st}">${ST[o.st]}</span></div>
+   ${o.lines.map(l=>`<small>${l.qty}× ${esc(l.name)}${detail(l)?' — '+esc(detail(l)):''}</small>`).join('')}
+   <div class="line" style="margin-top:10px"><span class="price">${dz(o.total)}</span>${o.st<3?`<button class="x" onclick="adv(${o.id})">← ${ST[o.st+1]}</button>`:''}</div></div>`).join(''):'<div class="empty">لا توجد طلبات بعد</div>');
+ }
+};
+function openItem(id){
+ const m=S.menu.find(x=>x.id===id);let qty=1;window._m=m;window._q=()=>qty;
+ sheet(`<span class="ttl">${m.em||''} ${esc(m.name)} <span class="price">${dz(m.price)}</span></span>
+ ${m.remove.length?'<h3>المكونات (ألغِ ما لا يريده الزبون)</h3>'+m.remove.map((r,i)=>`<label class="chk"><span>${esc(r)}</span><input type="checkbox" checked data-r="${i}"></label>`).join(''):''}
+ ${m.extras.length?'<h3>إضافات</h3>'+m.extras.map((e,i)=>`<label class="chk"><span>${esc(e.n)} <small style="display:inline">+${dz(e.p)}</small></span><input type="checkbox" data-e="${i}"></label>`).join(''):''}
+ <h3>ملاحظة</h3><input type="text" id="note" placeholder="مثال: بدون حار">
+ <div class="qty"><button onclick="q(-1)">−</button><b id="qv" style="font-size:24px">1</b><button onclick="q(1)">+</button></div>
+ <div class="err" id="serr"></div><button class="btn" onclick="addCart()">أضف إلى السلة</button>`);
+ window.q=d=>{qty=Math.max(1,qty+d);$('#qv').textContent=qty};
+}
+function addCart(){
+ const m=window._m,box=[...document.querySelectorAll('#modal input[type=checkbox]')];
+ const line={name:m.name,price:m.price,without:box.filter(b=>b.dataset.r!==undefined&&!b.checked).map(b=>m.remove[b.dataset.r]),extras:box.filter(b=>b.dataset.e!==undefined&&b.checked).map(b=>m.extras[b.dataset.e]),note:$('#note').value.trim(),qty:window._q()};
+ const bad=shortage([...S.cart,line]);
+ if(bad.length){$('#serr').innerHTML='❌ ما عندكش فالمخزن:<br>'+bad.map(esc).join('<br>');return}
+ S.cart.push(line);closeM();render();
+}
+function send(force){
+ const bad=force?[]:shortage(S.cart);
+ if(bad.length){sheet(`<span class="ttl">❌ ما عندكش فالمخزن</span>${bad.map(b=>`<div class="chk"><span>${esc(b)}</span></div>`).join('')}<button class="btn" style="margin-top:12px" onclick="closeM()">رجوع للسلة</button><button class="btn alt" style="margin-top:8px" onclick="closeM();send(true)">أكمل الطلب رغم ذلك</button>`);return}
+ const before=lowIds();
+ S.cart.forEach(l=>{const m=S.menu.find(x=>x.name===l.name);(m&&m.rec||[]).forEach(r=>{const s=S.stock.find(x=>x.id===r.s);if(!s||l.without.some(w=>s.name.includes(w)||w.includes(s.name)))return;s.qty=Math.max(0,+(s.qty-r.q*l.qty).toFixed(3))})});
+ S.orders.push({id:S.seq++,t:Date.now(),kind:$('#kind').value,who:$('#tbl').value.trim(),lines:S.cart,total:cartTotal(),st:0});
+ S.cart=[];snap();save();go('orders');
+ const now=lowItems().filter(s=>!before.includes(s.id));if(now.length)alertLow(now);
+}
+function adv(id){S.orders.find(x=>x.id===id).st++;save();render()}
+
+/* التحكم في القائمة */
+function toggleCtl(){
+ if(ctl){ctl=false;return render()}
+ if(!S.pin){ctl=true;return render()}
+ sheet(`<span class="ttl">🔒 الرمز السرّي</span><input type="password" id="pin" inputmode="numeric" placeholder="أدخل الرمز"><div class="err" id="perr"></div><button class="btn" onclick="chkPin()">دخول</button>`);
+}
+function chkPin(){if($('#pin').value===S.pin){closeM();ctl=true;render()}else $('#perr').textContent='الرمز غير صحيح'}
+function pinEd(){sheet(`<span class="ttl">🔒 رمز التحكم</span><small style="color:var(--mut)">يمنع الآخرين من تعديل القائمة. اتركه فارغا لإلغائه.</small><input type="password" id="np" inputmode="numeric" placeholder="رمز جديد (أرقام)" style="margin-top:10px"><button class="btn" onclick="S.pin=$('#np').value.trim();save();closeM();render()">حفظ</button>`)}
+function editor(id){
+ const e=S.menu.find(m=>m.id===id)||{name:'',price:'',em:'',cat:fcat,remove:[],extras:[]};window._e=id||0;
+ sheet(`<span class="ttl">${id?'تعديل الطبق':'طبق جديد'}</span>
+ <div class="emj">${'🍔🍕🌯🥪🍟🍗🥗🥤🍰🍝'.match(/./gu).map(x=>`<button onclick="$('#em').value='${x}'">${x}</button>`).join('')}</div>
+ <div class="row"><input type="text" id="em" placeholder="رمز 🍔" value="${esc(e.em||'')}" style="max-width:90px"><input type="text" id="n" placeholder="اسم الطبق" value="${esc(e.name)}"></div>
+ <div class="row"><input type="number" id="p" placeholder="السعر" value="${e.price}"><select id="c"><option value="">بدون نوع</option>${S.cats.map(c=>`<option ${e.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+ <input type="text" id="r" placeholder="مكونات يمكن حذفها: سلطة، بصل، جبن" value="${esc(e.remove.join('، '))}">
+ <input type="text" id="x" placeholder="إضافات بسعرها: جبن إضافي:50، ببروني:100" value="${esc(e.extras.map(x=>x.n+':'+x.p).join('، '))}">
+ ${S.stock.length?'<h3>ما يستهلكه الطبق من المخزن (للوحدة الواحدة)</h3>'+S.stock.map(s=>`<div class="rec"><span>${esc(s.name)} (${esc(s.unit)})</span><input type="number" step="any" data-s="${s.id}" placeholder="0" value="${((e.rec||[]).find(r=>r.s===s.id)||{}).q||''}"></div>`).join(''):''}
+ <button class="btn" onclick="saveDish()">${id?'حفظ التعديل':'إضافة الطبق'}</button>`);
+}
+function saveDish(){
+ const n=$('#n').value.trim(),p=+$('#p').value;if(!n||!p)return;
+ const sp=s=>s.split(/[,،]/).map(x=>x.trim()).filter(Boolean),id=window._e;
+ const d={id:id||Date.now(),name:n,price:p,em:$('#em').value.trim(),cat:$('#c').value,rec:[...document.querySelectorAll('#modal input[data-s]')].filter(i=>+i.value>0).map(i=>({s:+i.dataset.s,q:+i.value})),remove:sp($('#r').value),extras:sp($('#x').value).map(s=>{const[a,b]=s.split(':');return{n:a.trim(),p:+b||0}})};
+ if(id)S.menu=S.menu.map(m=>m.id===id?d:m);else S.menu.push(d);
+ save();closeM();render();
+}
+function delDish(id){if(delId!==id){delId=id;return render()}S.menu=S.menu.filter(m=>m.id!==id);delId=0;save();render()}
+function catsEd(){
+ sheet(`<span class="ttl">🏷️ أنواع المأكولات</span><div class="row"><input type="text" id="cn" placeholder="نوع جديد: حلويات"><button class="x" style="flex:0 0 auto;margin-bottom:8px;padding:0 18px" onclick="addCat()">إضافة</button></div>
+ ${S.cats.map((c,i)=>`<div class="chk"><span>${esc(c)}</span><button class="x" onclick="delCat(${i})">حذف</button></div>`).join('')||'<div class="empty">لا توجد أنواع</div>'}
+ <button class="btn alt" style="margin-top:14px" onclick="closeM()">تم</button>`);
+}
+function addCat(){const v=$('#cn').value.trim();if(!v||S.cats.includes(v))return;S.cats.push(v);save();catsEd();render()}
+function delCat(i){const c=S.cats[i];S.cats.splice(i,1);S.menu.forEach(m=>{if(m.cat===c)m.cat=''});if(fcat===c)fcat='';save();catsEd();render()}
+/* المخزن والحسابات والهوية */
+const dkey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const lowItems=()=>S.stock.filter(s=>s.qty<=s.min),lowIds=()=>lowItems().map(s=>s.id);
+const snap=()=>{S.snaps[dkey()]=S.stock.map(s=>[s.name,s.qty,s.unit])};
+function lowBanner(){const l=lowItems();return l.length&&tab!=='stock'?`<button class="warn" onclick="go('stock')">⚠️ قريب يتفضو: ${l.map(s=>esc(s.name)).join('، ')}</button>`:''}
+function alertLow(l){const t='⚠️ قريب يتفضو: '+l.map(s=>s.name).join('، ');try{if(window.Notification&&Notification.permission==='granted')new Notification(t);navigator.vibrate&&navigator.vibrate(200)}catch(e){}
+ sheet(`<span class="ttl">${esc(t)}</span><button class="btn" onclick="closeM();go('stock')">افتح المخزن</button>`)}
+function notif(){const f=m=>sheet(`<span class="ttl">${m}</span><small style="color:var(--mut)">الإشعارات تظهر وقت يكون التطبيق مفتوح.</small><button class="btn alt" style="margin-top:12px" onclick="closeM()">تمام</button>`);
+ try{Notification.requestPermission().then(p=>f(p==='granted'?'🔔 الإشعارات مفعّلة':'الإشعارات غير مفعّلة'))}catch(e){f('هاتفك ما يدعمش الإشعارات هنا')}}
+views.stock=()=>`<div class="panel"><button onclick="buyEd()">＋ شراء / مادة جديدة</button><button onclick="notif()">🔔 إشعارات</button></div>`+
+ (S.stock.length?S.stock.map(s=>`<div class="box line"><span><b>${esc(s.name)}</b><small>حد التنبيه: ${s.min} ${esc(s.unit)}</small></span><span style="text-align:end"><b class="${s.qty<=s.min?'low':''}" style="font-size:20px">${s.qty} ${esc(s.unit)}</b><br><button class="x" onclick="buyEd(${s.id})">تعديل</button></span></div>`).join(''):'<div class="empty">المخزن فارغ. اضغط «شراء» وسجّل مشترياتك.</div>');
+function buyEd(id){
+ const s=S.stock.find(x=>x.id===id)||{name:'',unit:'قطعة',min:'',qty:0};window._s=id||0;
+ sheet(`<span class="ttl">${id?'تعديل / شراء':'مادة جديدة / شراء'}</span>
+ <input type="text" id="sn" placeholder="المادة: شرائح لحم برغر" value="${esc(s.name)}">
+ <div class="row"><select id="su">${['قطعة','كلغ','لتر','علبة','كيس'].map(u=>`<option ${u===s.unit?'selected':''}>${u}</option>`).join('')}</select><input type="number" step="any" id="sm" placeholder="حد التنبيه" value="${s.min}"></div>
+ <h3>اشتريت اليوم</h3><div class="row"><input type="number" step="any" id="sb" placeholder="الكمية"><input type="number" step="any" id="sa" placeholder="المبلغ المدفوع (دج)"></div>
+ ${id?`<h3>جرد: الكمية الفعلية الآن (المسجّلة ${s.qty})</h3><input type="number" step="any" id="sc" placeholder="اتركها فارغة إن لم تغيّر">`:''}
+ <button class="btn" onclick="saveStk()">حفظ</button>${id?'<button class="btn alt" style="margin-top:8px" onclick="delStk()">حذف المادة</button>':''}`);
+}
+function saveStk(){
+ const n=$('#sn').value.trim();if(!n)return;
+ let s=S.stock.find(x=>x.id===window._s);if(!s){s={id:Date.now(),qty:0};S.stock.push(s)}
+ s.name=n;s.unit=$('#su').value;s.min=+$('#sm').value||0;
+ const b=+$('#sb').value,a=+$('#sa').value,c=$('#sc')?$('#sc').value:'';
+ if(c!=='')s.qty=+c;
+ if(b>0){s.qty=+(s.qty+b).toFixed(3);S.log.push({t:Date.now(),item:n,unit:s.unit,qty:b,amt:a})}
+ snap();save();closeM();render();
+}
+function delStk(){S.stock=S.stock.filter(x=>x.id!==window._s);snap();save();closeM();render()}
+function daysData(){
+ const days={},D=k=>days[k]=days[k]||{k,inc:0,out:0,n:0,buys:[],ex:[]};
+ S.orders.forEach(o=>{const d=D(dkey(o.t));d.inc+=o.total;d.n++});
+ S.log.forEach(l=>{const d=D(dkey(l.t));d.out+=l.amt||0;d.buys.push(`${l.qty} ${l.unit} ${l.item}`)});
+ S.exp.forEach(x=>{const d=D(dkey(x.t));d.out+=x.amt;d.ex.push(x.label)});
+ return Object.values(days).sort((a,b)=>a.k<b.k?1:-1);
+}
+views.hist=()=>{
+ const list=daysData(),T=f=>list.filter(f).reduce((a,d)=>({inc:a.inc+d.inc,out:a.out+d.out}),{inc:0,out:0});
+ const td=dkey(),row=(t,x)=>`<div class="box"><b>${t}</b><div class="line" style="margin-top:8px"><span><small>دخل</small><b style="color:var(--ok)">${dz(x.inc)}</b></span><span><small>خرج</small><b class="low">${dz(x.out)}</b></span><span><small>الفائدة</small><b>${dz(x.inc-x.out)}</b></span></div></div>`;
+ return `<div class="panel"><button onclick="expEd()">＋ مصروف آخر</button><button onclick="csv()">📄 تقرير للجرد</button></div>`+
+ row('اليوم',T(d=>d.k===td))+row('هذا الشهر',T(d=>d.k.startsWith(td.slice(0,7))))+row('هذه السنة',T(d=>d.k.startsWith(td.slice(0,4))))+
+ '<h3>السجل اليومي</h3>'+(list.length?list.map(d=>`<div class="box"><div class="line"><b>${d.k}</b><small>${d.n} طلب</small></div><div class="line" style="margin-top:6px"><span class="price" style="color:var(--ok)">+${dz(d.inc)}</span><span class="low">−${dz(d.out)}</span><b>= ${dz(d.inc-d.out)}</b></div>
+  ${d.buys.length?`<small>🛒 ${esc(d.buys.join('، '))}</small>`:''}${d.ex.length?`<small>💸 ${esc(d.ex.join('، '))}</small>`:''}<button class="x" style="margin-top:8px" onclick="showSnap('${d.k}')">المخزون آخر اليوم</button></div>`).join(''):'<div class="empty">لا توجد عمليات بعد</div>');
+};
+function showSnap(k){const x=S.snaps[k];sheet(`<span class="ttl">📦 المخزون يوم ${k}</span>${x&&x.length?x.map(r=>`<div class="chk"><span>${esc(r[0])}</span><b>${r[1]} ${esc(r[2])}</b></div>`).join(''):'<div class="empty">لا توجد لقطة مخزون لهذا اليوم</div>'}<button class="btn alt" style="margin-top:14px" onclick="closeM()">تم</button>`)}
+function expEd(){sheet(`<span class="ttl">💸 مصروف آخر</span><input type="text" id="el" placeholder="كراء، كهرباء، أجرة…"><input type="number" id="ea" placeholder="المبلغ (دج)"><button class="btn" onclick="const a=+$('#ea').value,l=$('#el').value.trim();if(a>0){S.exp.push({t:Date.now(),label:l||'مصروف',amt:a});save();closeM();render()}">حفظ</button>`)}
+function csv(){
+ const rows=['التاريخ,الطلبات,الدخل,الخرج,الفائدة',...daysData().reverse().map(d=>[d.k,d.n,d.inc,d.out,d.inc-d.out].join(','))];
+ sheet(`<span class="ttl">📄 تقرير الجرد</span><small style="color:var(--mut)">انسخ النص وألصقو فـ Excel أو Sheets.</small><textarea rows="12" readonly onfocus="this.select()">${esc(rows.join('\n'))}</textarea><button class="btn alt" style="margin-top:10px" onclick="closeM()">تم</button>`);
+}
+function brandEd(){sheet(`<span class="ttl">🎨 هوية المطعم</span><input type="text" id="bn" value="${esc(S.brand.name)}" placeholder="اسم المطعم"><h3>الشعار: رمز</h3><input type="text" id="bm" value="${esc(S.brand.em||'')}" placeholder="مثال: 🍔"><h3>أو صورة من هاتفك</h3><input type="file" id="bf" accept="image/*" style="margin-bottom:10px"><button class="btn" onclick="saveBrand()">حفظ</button><button class="btn alt" style="margin-top:8px" onclick="S.brand.logo='';save();closeM();render()">حذف الشعار</button>`)}
+function saveBrand(){
+ const n=$('#bn').value.trim();if(n)S.brand.name=n;S.brand.em=$('#bm').value.trim();const f=$('#bf').files[0];
+ if(!f){save();closeM();return render()}
+ const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,160/Math.max(i.width,i.height));c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);S.brand.logo=c.toDataURL('image/png');save();closeM();render()};i.src=r.result};r.readAsDataURL(f);
+}
+function need(lines){const n={};lines.forEach(l=>{const m=S.menu.find(x=>x.name===l.name);(m&&m.rec||[]).forEach(r=>{const s=S.stock.find(x=>x.id===r.s);if(!s||l.without.some(w=>s.name.includes(w)||w.includes(s.name)))return;n[s.id]=(n[s.id]||0)+r.q*l.qty})});return n}
+function shortage(lines){const n=need(lines);return S.stock.filter(s=>n[s.id]>s.qty+1e-9).map(s=>`${s.name} (متوفر ${s.qty} ${s.unit}، مطلوب ${+n[s.id].toFixed(3)})`)}
+function out(m){return shortage([{name:m.name,qty:1,without:[]}]).length>0}
+function brandTap(){if(!S.pin||ctl)brandEd();else toggleCtl()}
+render();
+</script>
+</body>
+</html>
